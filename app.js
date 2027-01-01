@@ -2,27 +2,27 @@ const STORAGE_KEY = "tiny-diary.entries.v1";
 
 const moods = {
   happy: {
-    label: "うれしい",
+    label: "よくわかった",
     face: "😊",
     score: 5,
   },
   calm: {
-    label: "おだやか",
+    label: "順調",
     face: "😌",
     score: 4,
   },
   normal: {
-    label: "ふつう",
+    label: "まあまあ",
     face: "🙂",
     score: 3,
   },
   tired: {
-    label: "つかれた",
+    label: "少し苦戦",
     face: "😵‍💫",
     score: 2,
   },
   sad: {
-    label: "しょんぼり",
+    label: "難しい",
     face: "🥲",
     score: 1,
   },
@@ -172,12 +172,12 @@ function renderEntries() {
   if (entries.length > 0 && filteredEntries.length === 0) {
     emptyState.innerHTML = `
       <strong>条件に合う記録がありません</strong>
-      <span>検索ワードや気分フィルターを変えてみてください。</span>
+      <span>検索ワードや理解度フィルターを変えてみてください。</span>
     `;
   } else {
     emptyState.innerHTML = `
       <strong>まだ記録がありません</strong>
-      <span>今日の気分と一言メモを保存すると、ここに表示されます。</span>
+      <span>今日の理解度と学習メモを保存すると、ここに表示されます。</span>
     `;
   }
 
@@ -200,7 +200,7 @@ function renderBiorhythm() {
   if (entries.length === 0) {
     rhythmChart.innerHTML = "";
     biorhythmMessage.textContent = "記録を保存すると表示されます";
-    biorhythmDetail.textContent = "最近7件の気分を波形グラフで表示します。";
+    biorhythmDetail.textContent = "最近7件の理解度を推移グラフで表示します。";
     return;
   }
 
@@ -267,18 +267,18 @@ function createBiorhythmSvg(recentEntries) {
       class="rhythm-svg"
       viewBox="0 0 ${width} ${height}"
       role="img"
-      aria-label="最近${recentEntries.length}件の気分バイオリズム"
+      aria-label="最近${recentEntries.length}件の理解度の推移"
     >
       <defs>
         <linearGradient id="rhythm-line-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#6aa9ff" />
-          <stop offset="45%" stop-color="#79c7b3" />
-          <stop offset="75%" stop-color="#ffd166" />
-          <stop offset="100%" stop-color="#f47fa2" />
+          <stop offset="0%" stop-color="#4f82e8" />
+          <stop offset="45%" stop-color="#58adac" />
+          <stop offset="75%" stop-color="#79b6d2" />
+          <stop offset="100%" stop-color="#6f78b8" />
         </linearGradient>
         <linearGradient id="rhythm-area-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#f47fa2" stop-opacity="0.24" />
-          <stop offset="100%" stop-color="#6aa9ff" stop-opacity="0.03" />
+          <stop offset="0%" stop-color="#6f78b8" stop-opacity="0.24" />
+          <stop offset="100%" stop-color="#4f82e8" stop-opacity="0.03" />
         </linearGradient>
       </defs>
       <g class="rhythm-grid" aria-hidden="true">
@@ -338,34 +338,34 @@ function buildSinglePointWave(point, chartWidth) {
 
 function getBiorhythmMessage(trend, average, entryLength) {
   if (entryLength === 1) {
-    return "最初のリズムを記録しました";
+    return "最初の理解度を記録しました";
   }
 
   if (trend >= 2) {
-    return "上向きのリズム";
+    return "理解度が上がる流れ";
   }
 
   if (trend >= 0.5) {
-    return "少し上向き";
+    return "理解度は少し上向き";
   }
 
   if (trend <= -2) {
-    return "休むサイン多め";
+    return "復習を増やすサイン";
   }
 
   if (trend <= -0.5) {
-    return "少し下がり気味";
+    return "少し苦戦が続いています";
   }
 
   if (average >= 4) {
-    return "安定していい流れ";
+    return "理解が安定している流れ";
   }
 
   if (average <= 2.2) {
-    return "ゆっくり整えたいリズム";
+    return "基礎をゆっくり復習";
   }
 
-  return "安定したリズム";
+  return "理解度は安定しています";
 }
 
 function render() {
@@ -380,7 +380,7 @@ function resetForm() {
   dateInput.value = getTodayIso();
   clearSelectedMood();
   noteInput.value = "";
-  editingLabel.textContent = "今日の記録を書いています";
+  editingLabel.textContent = "今日の学習を記録しています";
   updateCharCount();
   updateSaveState("未保存");
   renderBiorhythm();

@@ -1,16 +1,16 @@
 :root {
-  --paper: #fffdf7;
-  --ink: #2d2a26;
-  --muted: #76716b;
-  --line: #e5ddd0;
+  --paper: #f7fafc;
+  --ink: #243449;
+  --muted: #68798a;
+  --line: #d8e2ea;
   --panel: #ffffff;
-  --pink: #f47fa2;
-  --pink-dark: #cd4772;
-  --mint: #79c7b3;
-  --yellow: #ffd166;
-  --sky: #6aa9ff;
-  --lavender: #b28dff;
-  --shadow: 0 18px 50px rgba(63, 44, 29, 0.14);
+  --pink: #4f82e8;
+  --pink-dark: #365fa8;
+  --mint: #58adac;
+  --yellow: #f1c75b;
+  --sky: #79b6d2;
+  --lavender: #8a94ca;
+  --shadow: 0 18px 50px rgba(39, 72, 99, 0.12);
   font-family:
     "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, sans-serif;
 }
@@ -24,8 +24,8 @@ body {
   margin: 0;
   color: var(--ink);
   background:
-    linear-gradient(135deg, rgba(244, 127, 162, 0.16), transparent 34%),
-    linear-gradient(315deg, rgba(121, 199, 179, 0.18), transparent 38%),
+    linear-gradient(135deg, rgba(79, 130, 232, 0.13), transparent 34%),
+    linear-gradient(315deg, rgba(88, 173, 172, 0.16), transparent 38%),
     var(--paper);
 }
 
@@ -118,7 +118,7 @@ h2 {
   min-height: 42px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: #fff8e7;
+  background: #edf5fb;
   color: var(--muted);
   font-size: 0.86rem;
   font-weight: 700;
@@ -232,7 +232,7 @@ textarea:focus {
 
 .mood-option:has(input:checked) {
   border-color: var(--pink);
-  background: #fff1f6;
+  background: #edf3ff;
   color: var(--pink-dark);
   box-shadow: 0 10px 22px rgba(244, 127, 162, 0.18);
 }
@@ -306,7 +306,7 @@ textarea:focus {
   margin-bottom: 18px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: linear-gradient(135deg, #fff8e7, #fffefb);
+  background: linear-gradient(135deg, #edf5fb, #fffefb);
   padding: 16px;
 }
 
@@ -465,7 +465,7 @@ textarea:focus {
   min-height: 32px;
   border-radius: 999px;
   padding: 0 10px;
-  background: #fff1f6;
+  background: #edf3ff;
   color: var(--pink-dark);
   font-size: 0.82rem;
   font-weight: 900;
